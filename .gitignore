@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+.next/
+dist/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+apps/bot/assets/icons/_sheet.png
+.DS_Store
+.vscode/
+.idea/

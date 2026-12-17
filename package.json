@@ -1,0 +1,30 @@
+{
+  "name": "kami",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:bot": "npm -w @kami/bot run dev",
+    "dev:web": "npm -w @kami/web run dev",
+    "start:bot": "npm -w @kami/bot run start",
+    "start:web": "npm -w @kami/web run start",
+    "build": "npm -w @kami/web run build",
+    "typecheck": "npm -w @kami/core run typecheck && npm -w @kami/bot run typecheck && npm -w @kami/web run typecheck",
+    "test": "npm -w @kami/core run test && npm -w @kami/bot run test && npm -w @kami/web run test",
+    "db:generate": "drizzle-kit generate",
+    "start": "node scripts/supervisor.mjs",
+    "autostart:install": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/autostart.ps1",
+    "autostart:remove": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/autostart.ps1 -Remove"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "~5.9.3"
+  }
+}
