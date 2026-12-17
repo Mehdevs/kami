@@ -1,0 +1,26 @@
+{
+  "name": "@kami/bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "icons": "node --import tsx scripts/generate-icons.ts"
+  },
+  "dependencies": {
+    "@kami/core": "*",
+    "@napi-rs/canvas": "^1.2.1",
+    "discord.js": "^14.28.0",
+    "drizzle-orm": "^0.45.4",
+    "pino": "^10.4.0",
+    "pino-pretty": "^13.2.0",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.94.0"
+  }
+}
