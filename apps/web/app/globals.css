@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #141210;
+  --color-panel: #1b1918;
+  --color-panel-2: #221f1c;
+  --color-line: #3a3530;
+  --color-muted: #b9ae9a;
+  --color-text: #f2ebdd;
+  --color-accent: #d2452d;
+  --color-accent-2: #e8806e;
+
+  --color-ink: #141210;
+  --color-paper: #f2ebdd;
+  --color-vermillion: #d2452d;
+  --color-gold: #b8893b;
+  --color-moss: #5b7553;
+  --color-indigo: #2b4c7e;
+  --color-blood: #8e1b1b;
+
+  /* Les nuances Tailwind utilisées dans les pages pointent vers la palette « encre et papier ». */
+  --color-emerald-100: #dde8d8;
+  --color-emerald-200: #c3d6bc;
+  --color-emerald-300: #8fae85;
+  --color-emerald-400: #7a9a70;
+  --color-emerald-500: #5b7553;
+  --color-emerald-950: #18211a;
+  --color-red-100: #f6dcd5;
+  --color-red-200: #f0c3b9;
+  --color-red-300: #e8806e;
+  --color-red-400: #dd5a43;
+  --color-red-500: #d2452d;
+  --color-red-950: #2a0f0b;
+  --color-amber-100: #f3e6c6;
+  --color-amber-200: #ebd6a8;
+  --color-amber-300: #d9b26a;
+  --color-amber-400: #c99a48;
+  --color-amber-500: #b8893b;
+  --color-amber-950: #261c0c;
+  --color-sky-100: #dce6f4;
+  --color-sky-300: #7fa0d0;
+  --color-sky-400: #5f86bf;
+  --color-sky-500: #2b4c7e;
+  --color-sky-950: #0f1a2c;
+  --color-zinc-400: #b9ae9a;
+
+  --font-sans: var(--font-zen), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-mincho), "Yu Mincho", Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgb(210 69 45 / 0.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(184 137 59 / 0.05), transparent 60%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95  0 0 0 0 0.92  0 0 0 0 0.86  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: rgb(210 69 45 / 0.4);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent-2);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3530;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-panel-2 px-3 py-2 text-sm font-medium text-text transition hover:border-accent/60 hover:bg-[#2a2622] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-paper shadow-[0_1px_0_rgb(255_255_255/0.12)_inset,0_6px_18px_-8px_rgb(210_69_45/0.7)] hover:border-accent-2 hover:bg-[#c03b24];
+  }
+  .btn-danger {
+    @apply border-blood/70 bg-blood/25 text-red-200 hover:border-red-400 hover:bg-blood/40;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent hover:bg-panel-2;
+  }
+  .btn-sm {
+    @apply px-2 py-1 text-xs;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-[#171513] px-3 py-2 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none;
+  }
+  .label {
+    @apply mb-1 block text-[11px] font-bold uppercase tracking-[0.12em] text-muted;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-panel shadow-[0_1px_0_rgb(242_235_221/0.04)_inset,0_10px_30px_-18px_rgb(0_0_0/0.8)];
+  }
+  .table {
+    @apply w-full text-left text-sm;
+  }
+  .table th {
+    @apply border-b border-line px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted;
+  }
+  .table td {
+    @apply border-b border-line/60 px-3 py-2 align-top;
+  }
+  .table tr:hover td {
+    @apply bg-panel-2/60;
+  }
+  .mono {
+    font-family: var(--font-mono);
+  }
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.18em] text-accent-2;
+  }
+  .brush-rule {
+    height: 3px;
+    width: 3rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-accent), rgb(210 69 45 / 0.15));
+  }
+}
