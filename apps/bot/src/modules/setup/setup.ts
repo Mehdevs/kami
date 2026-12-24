@@ -133,7 +133,7 @@ export async function runSetup(kami: Kami, guild: Guild, options: SetupOptions):
     guildId: guild.id,
     category: "bot",
     event: "setup",
-    summary: `Setup Kami par <@${options.actorId}> : ${report.created.length} création(s), ${report.configured.length} réglage(s)`,
+    summary: `Setup Fucord par <@${options.actorId}> : ${report.created.length} création(s), ${report.configured.length} réglage(s)`,
     actorId: /^\d+$/.test(options.actorId) ? options.actorId : null,
     data: { ...report },
   });

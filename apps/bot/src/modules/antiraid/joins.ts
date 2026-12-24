@@ -30,7 +30,7 @@ export async function onJoin(kami: Kami, member: GuildMember): Promise<void> {
   const s = conf(kami, guild.id);
 
   if (s.raidmode) {
-    const result = await applyJoinAction(member, s.raidmodeAction, "Kami : mode raid actif");
+    const result = await applyJoinAction(member, s.raidmodeAction, "Fucord : mode raid actif");
     await kami.logger.log({
       guildId: guild.id,
       category: "raid",
@@ -44,7 +44,7 @@ export async function onJoin(kami: Kami, member: GuildMember): Promise<void> {
 
   const ageHours = (Date.now() - member.user.createdTimestamp) / 3_600_000;
   if (s.minAccountAgeHours > 0 && ageHours < s.minAccountAgeHours) {
-    const result = await applyJoinAction(member, s.minAccountAgeAction, `Kami : compte trop récent (< ${s.minAccountAgeHours} h)`);
+    const result = await applyJoinAction(member, s.minAccountAgeAction, `Fucord : compte trop récent (< ${s.minAccountAgeHours} h)`);
     await report(kami, {
       guild,
       module: "createlimit",
@@ -68,7 +68,7 @@ export async function onJoin(kami: Kami, member: GuildMember): Promise<void> {
   for (const id of refs) {
     const joiner = guild.members.cache.get(id);
     if (!joiner || kami.perms.isWhitelisted(guild.id, id)) continue;
-    if (!(await applyJoinAction(joiner, s.raidmodeAction, "Kami : arrivée massive (raid)")).startsWith("Échec")) handled++;
+    if (!(await applyJoinAction(joiner, s.raidmodeAction, "Fucord : arrivée massive (raid)")).startsWith("Échec")) handled++;
   }
   await report(kami, {
     guild,

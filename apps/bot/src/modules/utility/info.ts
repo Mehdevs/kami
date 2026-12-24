@@ -176,7 +176,7 @@ export function infoCommands(): Command[] {
         const fields = [
           { name: "Identifiant", value: `\`${user.id}\``, inline: true },
           { name: "Type", value: user.bot ? `${icon("server")} Bot` : `${icon("user")} Utilisateur`, inline: true },
-          { name: "Rang Kami", value: PERM_LABELS[level], inline: true },
+          { name: "Rang Fucord", value: PERM_LABELS[level], inline: true },
           { name: "Compte créé", value: dated(user.createdTimestamp) },
         ];
         if (member) {
@@ -193,7 +193,7 @@ export function infoCommands(): Command[] {
             fields.push({ name: "Exclu jusqu'à", value: dated(member.communicationDisabledUntilTimestamp) });
           }
         } else fields.push({ name: "Serveur", value: "*N'est pas membre de ce serveur.*" });
-        if (flags.length) fields.push({ name: "Statut Kami", value: flags.join("  ·  ") });
+        if (flags.length) fields.push({ name: "Statut Fucord", value: flags.join("  ·  ") });
         const banner = full.bannerURL({ size: 1024 });
         return ctx.cards({
           accent: user.bot ? "info" : "kami",

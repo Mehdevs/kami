@@ -80,7 +80,7 @@ export async function onMessage(kami: Kami, message: Message): Promise<void> {
       let punishment = "Aucune (hiérarchie)";
       if (canManageMember(message.member)) {
         punishment = await message.member
-          .timeout(SPAM_TIMEOUT_MS, "Anti-raid Kami : spam")
+          .timeout(SPAM_TIMEOUT_MS, "Anti-raid Fucord : spam")
           .then(() => "Exclusion temporaire 10 min")
           .catch(() => "Échec de l'exclusion");
       }

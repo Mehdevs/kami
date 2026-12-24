@@ -190,7 +190,7 @@ async function slashValues(interaction: ChatInputCommandInteraction<"cached">, o
 
 export async function handleInteraction(kami: Kami, interaction: Interaction): Promise<void> {
   if (!interaction.inCachedGuild()) {
-    if (interaction.isRepliable()) await interaction.reply({ content: "Kami ne fonctionne que sur un serveur.", flags: MessageFlags.Ephemeral }).catch(() => {});
+    if (interaction.isRepliable()) await interaction.reply({ content: "Fucord ne fonctionne que sur un serveur.", flags: MessageFlags.Ephemeral }).catch(() => {});
     return;
   }
   if (kami.perms.isBlacklisted(interaction.user.id)) {

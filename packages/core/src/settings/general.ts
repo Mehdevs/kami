@@ -4,7 +4,7 @@ import type { SectionDescriptor } from "./types";
 export const generalSettings = z.object({
   prefix: z.string().min(1).max(5).default("+"),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#d2452d"),
-  footer: z.string().max(100).default("神 Kami"),
+  footer: z.string().max(100).default("Fucord"),
   deleteCommandMessages: z.boolean().default(false),
   silentPermissionErrors: z.boolean().default(false),
 });

@@ -140,7 +140,7 @@ async function onMemberUpdate(kami: Kami, state: LogsState, before: GuildMember 
           title: "🎭 Rôles du membre modifiés",
           author: after.user,
           description: `${who(after.user)}\n\n${clip(lines.join("\n"), 3500)}`,
-          fields: [{ name: "Par", value: executor ? who(executor) : isSelf(kami, entry?.executorId) ? "Kami" : "*inconnu (règle d'onboarding, rôle-menu ou journal d'audit indisponible)*" }],
+          fields: [{ name: "Par", value: executor ? who(executor) : isSelf(kami, entry?.executorId) ? "Fucord" : "*inconnu (règle d'onboarding, rôle-menu ou journal d'audit indisponible)*" }],
           ids: { Membre: after.id, Exécuteur: executor?.id },
         }),
       });

@@ -41,7 +41,7 @@ export const antiraidModule: KamiModule = {
       return { level: input.level };
     });
     kami.actions.register("antiraid.lockAll", async ({ guild, input, actorId }) => {
-      const n = await lockAll(guild, input.locked, `Kami : ${input.locked ? "verrouillage" : "déverrouillage"} général (dashboard)`);
+      const n = await lockAll(guild, input.locked, `Fucord : ${input.locked ? "verrouillage" : "déverrouillage"} général (dashboard)`);
       await kami.logger.log({ guildId: guild.id, category: "raid", event: input.locked ? "lock_all" : "unlock_all", summary: `${n} salon(s) ${input.locked ? "verrouillé(s)" : "déverrouillé(s)"} depuis le dashboard`, actorId });
       return { channels: n };
     });

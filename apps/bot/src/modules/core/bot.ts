@@ -21,7 +21,7 @@ const ACTIVITY: Record<Exclude<StoredPresence["activityType"], "none">, Activity
   custom: ActivityType.Custom,
 };
 
-const DEFAULT_PRESENCE: StoredPresence = { status: "online", activityType: "watching", activityText: "le dojo" };
+const DEFAULT_PRESENCE: StoredPresence = { status: "online", activityType: "custom", activityText: "Fucord · support & premium" };
 
 export function loadPresence(kami: Kami): StoredPresence {
   const row = kami.db.select().from(kv).where(eq(kv.key, "presence")).get();
@@ -187,7 +187,7 @@ export function botconfigCommand(): Command {
         name: "invite",
         description: "Lien d'invitation du bot",
         async run(ctx) {
-          return ctx.info(`[Inviter Kami](${inviteUrl(ctx.kami.client)})`, true);
+          return ctx.info(`[Inviter Fucord](${inviteUrl(ctx.kami.client)})`, true);
         },
       },
     ],

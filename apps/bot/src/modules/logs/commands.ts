@@ -96,7 +96,7 @@ export async function autoSetup(kami: Kami, guild: Guild): Promise<{ created: nu
     ...viewerRoles.map((id) => ({ id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.ReadMessageHistory], deny: [PermissionFlagsBits.SendMessages] })),
   ];
   let parent = guild.channels.cache.find((c) => c.type === ChannelType.GuildCategory && c.name === AUTO_CATEGORY_NAME);
-  if (!parent) parent = await guild.channels.create({ name: AUTO_CATEGORY_NAME, type: ChannelType.GuildCategory, permissionOverwrites: overwrites, reason: "Kami : logs auto" });
+  if (!parent) parent = await guild.channels.create({ name: AUTO_CATEGORY_NAME, type: ChannelType.GuildCategory, permissionOverwrites: overwrites, reason: "Fucord : logs auto" });
   let created = 0;
   let reused = 0;
   const channels: Partial<Record<LogCategory, string>> = {};
@@ -110,9 +110,9 @@ export async function autoSetup(kami: Kami, guild: Guild): Promise<{ created: nu
         name,
         type: ChannelType.GuildText,
         parent: parent.id,
-        topic: `Logs Kami : ${LOG_CATEGORY_LABELS[category]}`,
+        topic: `Logs Fucord : ${LOG_CATEGORY_LABELS[category]}`,
         permissionOverwrites: overwrites,
-        reason: "Kami : logs auto",
+        reason: "Fucord : logs auto",
       });
       created++;
     }

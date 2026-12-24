@@ -61,7 +61,7 @@ export async function refreshCounters(kami: Kami, guild: Guild): Promise<number>
     const name = renderCounter(item.template, counterValue(guild, item.type, item.roleId));
     if (channel.name === name || !canRename(channel.id)) continue;
     renames.get(channel.id)!.push(Date.now());
-    await channel.setName(name, "Compteur Kami").then(() => updated++).catch((err) => kami.log.warn({ err, channelId: channel.id }, "Renommage du compteur impossible"));
+    await channel.setName(name, "Compteur Fucord").then(() => updated++).catch((err) => kami.log.warn({ err, channelId: channel.id }, "Renommage du compteur impossible"));
   }
   return updated;
 }
@@ -127,7 +127,7 @@ export function counterCommand(): Command {
               { id: ctx.guild.roles.everyone.id, deny: [PermissionFlagsBits.Connect], type: OverwriteType.Role },
               { id: ctx.guild.members.me.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.Connect, PermissionFlagsBits.ManageChannels], type: OverwriteType.Member },
             ],
-            reason: "Compteur Kami",
+            reason: "Compteur Fucord",
           });
           const items = ctx.kami.settings.section(ctx.guild.id, "counters").items;
           ctx.kami.settings.patch(ctx.guild.id, "counters", { items: [...items, { channelId: channel.id, type, template, roleId: role?.id ?? null }] });

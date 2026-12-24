@@ -110,6 +110,6 @@ export async function welcomeCard(i: WelcomeCardInput): Promise<Buffer> {
   ctx.fillRect(x, 336, 64, 4);
   ctx.fillStyle = PALETTE.ink;
   ctx.font = `700 28px "${FONT_TEXT}"`;
-  ctx.fillText(i.kind === "welcome" ? `${i.memberCount.toLocaleString("fr-FR")}e membre du dojo` : `${i.memberCount.toLocaleString("fr-FR")} membres restants`, x, 388);
+  ctx.fillText(i.kind === "welcome" ? `${i.memberCount.toLocaleString("fr-FR")}e membre du serveur` : `${i.memberCount.toLocaleString("fr-FR")} membres restants`, x, 388);
   return png(canvas);
 }

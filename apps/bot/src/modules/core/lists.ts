@@ -14,7 +14,7 @@ export async function blacklistBanEverywhere(kami: Kami, userId: string, reason:
     if (!guild.members.me?.permissions.has("BanMembers")) continue;
     if (guild.ownerId === userId) continue;
     try {
-      await guild.bans.create(userId, { reason: `Blacklist Kami : ${reason}`.slice(0, 512) });
+      await guild.bans.create(userId, { reason: `Blacklist Fucord : ${reason}`.slice(0, 512) });
       banned++;
       await kami.logger.log({ guildId: guild.id, category: "moderation", event: "blacklist_ban", summary: `<@${userId}> banni (blacklist) : ${reason}`, targetId: userId });
     } catch {}
@@ -25,7 +25,7 @@ export async function blacklistBanEverywhere(kami: Kami, userId: string, reason:
 export async function blacklistUnbanEverywhere(client: Client, userId: string): Promise<number> {
   let n = 0;
   for (const guild of client.guilds.cache.values()) {
-    const ok = await guild.bans.remove(userId, "Retrait de la blacklist Kami").then(() => true).catch(() => false);
+    const ok = await guild.bans.remove(userId, "Retrait de la blacklist Fucord").then(() => true).catch(() => false);
     if (ok) n++;
   }
   return n;
@@ -35,7 +35,7 @@ async function derankEverywhere(client: Client, userId: string): Promise<number>
   let n = 0;
   for (const guild of client.guilds.cache.values()) {
     const member = await guild.members.fetch(userId).catch(() => null);
-    if (member) n += await derank(member, "Blacklist rank Kami").catch(() => 0);
+    if (member) n += await derank(member, "Blacklist rank Fucord").catch(() => 0);
   }
   return n;
 }
@@ -374,5 +374,5 @@ export function publicCommand(): Command {
 export function enforceBlacklistOnJoin(kami: Kami, guild: Guild, userId: string): Promise<unknown> | void {
   if (!kami.perms.isBlacklisted(userId)) return;
   const reason = kami.perms.blacklistReason(userId) ?? "Blacklist";
-  return guild.bans.create(userId, { reason: `Blacklist Kami : ${reason}`.slice(0, 512) }).catch(() => {});
+  return guild.bans.create(userId, { reason: `Blacklist Fucord : ${reason}`.slice(0, 512) }).catch(() => {});
 }

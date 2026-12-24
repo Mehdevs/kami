@@ -20,7 +20,7 @@ interface Detection {
   onThreshold?: (refs: string[]) => Promise<string | null>;
 }
 
-const REASON = "Anti-raid Kami : action non autorisée annulée";
+const REASON = "Anti-raid Fucord : action non autorisée annulée";
 
 async function detect(kami: Kami, guild: Guild, executorId: string, d: Detection): Promise<void> {
   if (!moduleConf(kami, guild.id, d.module).enabled) return;

@@ -46,7 +46,7 @@ export async function punish(kami: Kami, guild: Guild, userId: string, id: Antir
   let p = punishmentOf(kami, guild.id, id);
   const member = await guild.members.fetch(userId).catch(() => null);
   if (member?.user.bot && p === "derank") p = "kick";
-  const fullReason = `Anti-raid Kami (${ANTIRAID_MODULES[id].label}) : ${reason}`.slice(0, 512);
+  const fullReason = `Anti-raid Fucord (${ANTIRAID_MODULES[id].label}) : ${reason}`.slice(0, 512);
   try {
     if (!member) {
       if (p !== "ban") return "Aucune (membre absent du serveur)";

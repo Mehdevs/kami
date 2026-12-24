@@ -23,7 +23,7 @@ const CATEGORY_META: Record<CommandCategory, { icon: IconName; label: string; bl
   antiraid: { icon: "shield", label: "Anti-raid", blurb: "Protections, whitelist, blacklist" },
   logs: { icon: "scroll", label: "Logs", blurb: "Journal détaillé du serveur" },
   communaute: { icon: "party", label: "Communauté", blurb: "Niveaux, giveaways, rolemenus" },
-  bot: { icon: "sparkles", label: "Bot", blurb: "Configuration et profil de Kami" },
+  bot: { icon: "sparkles", label: "Bot", blurb: "Configuration et profil de Fucord" },
 };
 
 function visible(kami: Kami, member: GuildMember, command: Command): boolean {
@@ -56,7 +56,7 @@ function menu(kami: Kami, member: GuildMember, current: CommandCategory | "home"
     .setCustomId(cid("help", member.id))
     .setPlaceholder("Choisir une catégorie…")
     .addOptions(
-      { label: "Accueil", value: "home", emoji: iconEmoji("door"), default: current === "home", description: "Vue d'ensemble de Kami" },
+      { label: "Accueil", value: "home", emoji: iconEmoji("door"), default: current === "home", description: "Vue d'ensemble de Fucord" },
       ...helpCategories(kami, member).map((c) => ({
         label: CATEGORY_META[c].label,
         value: c,
@@ -86,10 +86,10 @@ export function helpPage(kami: Kami, member: GuildMember, page: CommandCategory 
       components: [
         card({
           banner: banner.url,
-          eyebrow: "神 Kami · gardien du dojo",
-          title: "Bienvenue dans le dojo",
+          eyebrow: "Fucord · support & communauté",
+          title: "Bienvenue sur Fucord",
           description:
-            "Kami veille sur le serveur : sécurité, modération, logs, communauté et outils pratiques.\nChoisis une catégorie dans le menu ci-dessous.",
+            "Fucord veille sur le serveur : sécurité, modération, logs, communauté et outils pratiques.\nChoisis une catégorie dans le menu ci-dessous.",
           body: [cats.map((c) => `${icon(CATEGORY_META[c].icon)} **${CATEGORY_META[c].label}** · ${count(c)} commande${count(c) > 1 ? "s" : ""}\n-# ${CATEGORY_META[c].blurb}`).join("\n")],
           rows: [menu(kami, member, "home")],
           footer,

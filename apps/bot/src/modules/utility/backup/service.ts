@@ -208,7 +208,7 @@ export interface LoadOptions {
 }
 
 function channelOptions(guild: Guild, ch: BackupChannel, type: ChannelType, parent: string | null, overwrites: ReturnType<typeof resolveOverwrites>): GuildChannelCreateOptions {
-  const opts: GuildChannelCreateOptions = { name: ch.name, type: type as GuildChannelCreateOptions["type"], permissionOverwrites: overwrites, reason: "Restauration de backup Kami" };
+  const opts: GuildChannelCreateOptions = { name: ch.name, type: type as GuildChannelCreateOptions["type"], permissionOverwrites: overwrites, reason: "Restauration de backup Fucord" };
   if (type !== ChannelType.GuildCategory) opts.parent = parent;
   if (type === ChannelType.GuildText || type === ChannelType.GuildAnnouncement || type === ChannelType.GuildForum) opts.topic = ch.topic ?? undefined;
   if (type === ChannelType.GuildText || type === ChannelType.GuildForum) opts.rateLimitPerUser = ch.rateLimitPerUser;
@@ -245,17 +245,17 @@ export async function loadBackup(guild: Guild, data: BackupData, opts: LoadOptio
       progress("Suppression des salons existants…");
       for (const ch of [...guild.channels.cache.values()]) {
         if (ch.id === opts.keepChannelId || ch.isThread()) continue;
-        await ch.delete("Restauration de backup Kami").then(() => report.deleted++).catch((e) => fail(`Suppression du salon #${ch.name}`, e));
+        await ch.delete("Restauration de backup Fucord").then(() => report.deleted++).catch((e) => fail(`Suppression du salon #${ch.name}`, e));
       }
       progress("Suppression des rôles existants…");
       for (const role of [...guild.roles.cache.values()]) {
         if (role.id === guild.id || role.managed || !role.editable) continue;
-        await role.delete("Restauration de backup Kami").then(() => report.deleted++).catch((e) => fail(`Suppression du rôle ${role.name}`, e));
+        await role.delete("Restauration de backup Fucord").then(() => report.deleted++).catch((e) => fail(`Suppression du rôle ${role.name}`, e));
       }
     }
     if (opts.deleteExisting && data.emojis.length) {
       progress("Suppression des emojis existants…");
-      for (const e of [...guild.emojis.cache.values()]) await e.delete("Restauration de backup Kami").then(() => report.deleted++).catch((err) => fail(`Suppression de l'emoji ${e.name}`, err));
+      for (const e of [...guild.emojis.cache.values()]) await e.delete("Restauration de backup Fucord").then(() => report.deleted++).catch((err) => fail(`Suppression de l'emoji ${e.name}`, err));
     }
 
     if (data.kind === "server" && data.guild) {
@@ -269,11 +269,11 @@ export async function loadBackup(guild: Guild, data: BackupData, opts: LoadOptio
           explicitContentFilter: g.explicitContentFilter,
           defaultMessageNotifications: g.defaultMessageNotifications,
           afkTimeout: g.afkTimeout,
-          reason: "Restauration de backup Kami",
+          reason: "Restauration de backup Fucord",
         })
         .catch((e) => fail("Paramètres du serveur", e));
       if (g.banner && guild.features.includes("BANNER")) await guild.setBanner(g.banner).catch((e) => fail("Bannière", e));
-      await guild.roles.everyone.setPermissions(BigInt(g.everyonePermissions), "Restauration de backup Kami").catch((e) => fail("Permissions @everyone", e));
+      await guild.roles.everyone.setPermissions(BigInt(g.everyonePermissions), "Restauration de backup Fucord").catch((e) => fail("Permissions @everyone", e));
 
       const roleIds: (string | null)[] = data.roles.map(() => null);
       const order = roleCreationOrder(data.roles);
@@ -287,7 +287,7 @@ export async function loadBackup(guild: Guild, data: BackupData, opts: LoadOptio
             hoist: r.hoist,
             mentionable: r.mentionable,
             permissions: BigInt(r.permissions),
-            reason: "Restauration de backup Kami",
+            reason: "Restauration de backup Fucord",
           });
           roleIds[i] = role.id;
           report.roles++;
@@ -322,7 +322,7 @@ export async function loadBackup(guild: Guild, data: BackupData, opts: LoadOptio
       const system = g.systemChannel !== null ? channelIds[g.systemChannel] : null;
       if (afk || system) {
         await guild
-          .edit({ afkChannel: afk ?? undefined, systemChannel: system ?? undefined, reason: "Restauration de backup Kami" })
+          .edit({ afkChannel: afk ?? undefined, systemChannel: system ?? undefined, reason: "Restauration de backup Fucord" })
           .catch((e) => fail("Salons AFK / système", e));
       }
     }
@@ -330,7 +330,7 @@ export async function loadBackup(guild: Guild, data: BackupData, opts: LoadOptio
     for (const [n, e] of data.emojis.entries()) {
       if (n % 5 === 0) progress(`Emojis : ${n}/${data.emojis.length}`);
       await guild.emojis
-        .create({ attachment: e.data, name: e.name, reason: "Restauration de backup Kami" })
+        .create({ attachment: e.data, name: e.name, reason: "Restauration de backup Fucord" })
         .then(() => report.emojis++)
         .catch((err) => fail(`Emoji ${e.name}`, err));
     }

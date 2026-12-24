@@ -16,7 +16,7 @@ async function postRandomAvatar(kami: Kami, guild: Guild): Promise<boolean> {
   const view = card({
     accent: "community",
     icon: "image",
-    eyebrow: "Portrait du dojo",
+    eyebrow: "Portrait du serveur",
     title: member.displayName,
     description: `${member} · \`@${member.user.username}\``,
     images: [member.displayAvatarURL({ size: 1024 })],

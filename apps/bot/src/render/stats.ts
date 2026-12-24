@@ -187,6 +187,6 @@ export async function statsCard(d: StatsData): Promise<Buffer> {
   ctx.fillStyle = PALETTE.stone;
   ctx.font = `500 17px "${FONT_TEXT}"`;
   const when = new Date(d.generatedAt).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-  ctx.fillText(`神 Kami · mis à jour le ${when.replace(" ", " à ")}`, W - 48, H - 16);
+  ctx.fillText(`Fucord · mis à jour le ${when.replace(" ", " à ")}`, W - 48, H - 16);
   return png(canvas);
 }

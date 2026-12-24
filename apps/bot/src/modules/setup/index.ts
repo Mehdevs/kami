@@ -28,7 +28,7 @@ function previewCard(kami: Kami, guild: Guild, rows: Row[]): { view: ContainerBu
     accent: p.warnings.length ? "warn" : "kami",
     banner: banner.url,
     eyebrow: "Setup automatique",
-    title: "Kami prépare le dojo",
+    title: "Fucord prépare le serveur",
     description: "J'ai analysé le serveur. Voici ce que je vais faire — les réglages déjà renseignés ne sont jamais écrasés.",
     body: [
       `**Détecté · ${p.found.length}**\n${list(p.found, "eye", "Rien de reconnu")}`,
@@ -57,7 +57,7 @@ function reportCard(kami: Kami, guild: Guild, report: SetupReport): ContainerBui
     accent: report.skipped.length && nothing ? "warn" : "success",
     icon: "verified",
     eyebrow: "Setup terminé",
-    title: nothing ? "Tout était déjà en place" : "Le dojo est prêt",
+    title: nothing ? "Tout était déjà en place" : "Le serveur est prêt",
     description: nothing ? "Aucune modification n'était nécessaire." : `${report.created.length} création(s) · ${report.configured.length} réglage(s)`,
     body: [...section("Créé", report.created, "plus"), ...section("Configuré", report.configured, "settings"), ...section("Non fait", report.skipped, "warn")],
     footer: "Tout reste modifiable depuis le dashboard ou les commandes du bot",
@@ -69,7 +69,7 @@ function setupCommand(): Command {
   return {
     name: "setup",
     aliases: ["autosetup", "install"],
-    description: "Analyse le serveur, crée ce qui manque et configure Kami automatiquement",
+    description: "Analyse le serveur, crée ce qui manque et configure Fucord automatiquement",
     category: "bot",
     level: PermLevel.BotOwner,
     options: [{ name: "force", description: "Écraser aussi les réglages déjà renseignés", type: "boolean" }],
@@ -85,7 +85,7 @@ function configCommand(): Command {
   return {
     name: "config",
     aliases: ["configuration"],
-    description: "Résumé de la configuration de Kami sur ce serveur",
+    description: "Résumé de la configuration de Fucord sur ce serveur",
     category: "bot",
     level: PermLevel.Admin,
     slash: { group: "bot" },
@@ -140,7 +140,7 @@ async function onSetupButton(interaction: ButtonInteraction<"cached">, args: str
     await interaction.update({ ...v2(note("info", `Setup annulé. Relance-le avec \`+setup\` quand tu veux.`)), attachments: [] });
     return;
   }
-  await interaction.update({ ...v2(card({ accent: "info", icon: "refresh", eyebrow: "Setup", title: "Préparation du dojo…", description: "Détection, création des salons et configuration en cours." })), attachments: [] });
+  await interaction.update({ ...v2(card({ accent: "info", icon: "refresh", eyebrow: "Setup", title: "Préparation du serveur…", description: "Détection, création des salons et configuration en cours." })), attachments: [] });
   const report = await runSetup(kami, interaction.guild, { force: force === "1", create: true, actorId: interaction.user.id });
   await interaction.editReply(v2(reportCard(kami, interaction.guild, report)));
 }

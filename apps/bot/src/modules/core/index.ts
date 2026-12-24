@@ -45,14 +45,14 @@ export const coreModule: KamiModule = {
 
     kami.client.on(Events.GuildBanRemove, async (ban) => {
       if (!kami.perms.isBlacklisted(ban.user.id)) return;
-      await ban.guild.bans.create(ban.user.id, { reason: "Blacklist Kami : débannissement annulé" }).catch(() => {});
+      await ban.guild.bans.create(ban.user.id, { reason: "Blacklist Fucord : débannissement annulé" }).catch(() => {});
       await kami.logger.log({ guildId: ban.guild.id, category: "raid", event: "blacklist_reban", summary: `${ban.user.tag} est blacklist : débannissement annulé.`, targetId: ban.user.id });
     });
 
     kami.client.on(Events.GuildMemberUpdate, async (oldMember, newMember) => {
       if (!kami.perms.isBlacklistRank(newMember.id)) return;
       const added = newMember.roles.cache.filter((r) => !oldMember.roles.cache.has(r.id) && !r.managed);
-      if (added.size) await newMember.roles.remove(added, "Blacklist rank Kami").catch(() => {});
+      if (added.size) await newMember.roles.remove(added, "Blacklist rank Fucord").catch(() => {});
     });
 
     kami.actions.register("bl.add", async ({ input, actorId }) => {
