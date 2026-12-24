@@ -6,6 +6,7 @@ import { logsModule } from "./logs";
 import { moderationModule } from "./moderation";
 import { setupModule } from "./setup";
 import { statsModule } from "./stats";
+import { ticketsModule } from "./tickets";
 import { utilityModule } from "./utility";
 
 export const modules: KamiModule[] = [
@@ -15,6 +16,7 @@ export const modules: KamiModule[] = [
   moderationModule,
   utilityModule,
   communityModule,
+  ticketsModule,
   setupModule,
   statsModule,
 ];
