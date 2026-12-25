@@ -80,9 +80,18 @@ export function premiumCommand(): Command {
     description: "Offres premium Fucord et moyens de paiement",
     category: "communaute",
     level: PermLevel.Public,
-    defaultSubcommand: "show",
+    run: (ctx) => ctx.cards(premiumCard(loadPremium(ctx.kami))),
+  };
+}
+
+export function premiumAdminCommand(): Command {
+  return {
+    name: "premiumset",
+    description: "Configurer les offres et paiements premium",
+    category: "bot",
+    level: PermLevel.BotOwner,
+    slash: { group: "config" },
     subcommands: [
-      { name: "show", description: "Affiche les offres et comment payer", run: (ctx) => ctx.cards(premiumCard(loadPremium(ctx.kami))) },
       {
         name: "paypal",
         description: "Définit l'identifiant/lien PayPal",
@@ -148,5 +157,5 @@ export function premiumCommand(): Command {
 
 export const premiumModule: KamiModule = {
   name: "premium",
-  commands: [premiumCommand()],
+  commands: [premiumCommand(), premiumAdminCommand()],
 };
