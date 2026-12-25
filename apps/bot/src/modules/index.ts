@@ -2,6 +2,7 @@ import type { KamiModule } from "../framework/types";
 import { antiraidModule } from "./antiraid";
 import { communityModule } from "./community";
 import { coreModule } from "./core";
+import { kynoModule } from "./kyno";
 import { logsModule } from "./logs";
 import { moderationModule } from "./moderation";
 import { premiumModule } from "./premium";
@@ -17,6 +18,7 @@ export const modules: KamiModule[] = [
   moderationModule,
   utilityModule,
   communityModule,
+  kynoModule,
   premiumModule,
   ticketsModule,
   setupModule,
