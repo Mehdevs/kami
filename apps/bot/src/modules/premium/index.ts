@@ -6,49 +6,69 @@ import type { Command, KamiModule } from "../../framework/types";
 import type { CardOptions } from "../../ui/v2";
 
 export interface PremiumConfig {
-  tiers: { name: string; price: string }[];
+  tiers: { name: string; price: string; perks?: string }[];
   paypal: string;
   crypto: { coin: string; address: string }[];
 }
 
+const STORE_URL = "https://nocta-badges.directementindirectement.workers.dev/store";
+
+// Mêmes offres et mêmes adresses publiques que la page /store.
 const DEFAULT: PremiumConfig = {
   tiers: [
-    { name: "Fucord Ultra", price: "" },
-    { name: "Fucord Pro", price: "" },
-    { name: "Fucord+", price: "" },
+    { name: "Fucord+", price: "3,99 €", perks: "cosmétiques exclusifs, badge premium, thèmes exclusifs, finitions de curseur" },
+    { name: "Fucord Pro", price: "7,99 €", perks: "tout Fucord+, signets de messages, Cloud Sync, traduction intégrée" },
+    { name: "Fucord Ultra", price: "12,99 €", perks: "tout Fucord Pro, IA /catchup et /rewrite" },
   ],
-  paypal: "",
-  crypto: [],
+  paypal: "https://www.paypal.me/revyofr",
+  crypto: [
+    { coin: "BTC", address: "bc1qju6z55wlmhj9egw3avjyyd2jeaw90fd84sesqm" },
+    { coin: "EVM", address: "0x300d5dE5e413c8ccC463225E1f553215698C41CD" },
+    { coin: "TRON", address: "TTmbtgewLrNixaZ9rXc8tuEfvQPrz2SuNh" },
+    { coin: "SOL", address: "7T4FfgyoFQj3ke6gNS2CsV9iZqsT4t5F2Bc4fC8yHsso" },
+    { coin: "LTC", address: "ltc1qt9praqh79sxts7ty4uvz9fxjga675dg77udzjm" },
+  ],
+};
+
+const COIN_HINTS: Record<string, string> = {
+  EVM: "ETH, BNB, Polygon, Arbitrum, Base + USDT/USDC",
+  TRON: "USDT TRC20",
+  SOL: "SOL, USDC SPL",
 };
 
 export function loadPremium(kami: Kami): PremiumConfig {
   const row = kami.db.select().from(kv).where(eq(kv.key, "premium")).get();
-  return (row?.value as PremiumConfig | undefined) ?? DEFAULT;
+  return structuredClone((row?.value as PremiumConfig | undefined) ?? DEFAULT);
 }
 
 function savePremium(kami: Kami, value: PremiumConfig): void {
   kami.db.insert(kv).values({ key: "premium", value }).onConflictDoUpdate({ target: kv.key, set: { value, updatedAt: Date.now() } }).run();
 }
 
-export function premiumPaymentLines(kami: Kami): string[] {
-  const cfg = loadPremium(kami);
-  const lines: string[] = [];
-  if (cfg.paypal) lines.push(`**PayPal** : ${cfg.paypal}`);
-  for (const c of cfg.crypto) lines.push(`**${c.coin}** : \`${c.address}\``);
-  return lines;
+export function findTier<T extends { name: string }>(tiers: T[], query: string): T | undefined {
+  const norm = (v: string) => v.toLowerCase().replace("fucord", "").replace("+", "plus").trim();
+  const q = norm(query);
+  return tiers.find((t) => norm(t.name) === q);
 }
 
+function paymentLines(cfg: PremiumConfig): string[] {
+  const crypto = cfg.crypto.map((c) => `**${c.coin}**${COIN_HINTS[c.coin] ? ` (${COIN_HINTS[c.coin]})` : ""} : \`${c.address}\``);
+  return cfg.paypal ? [`**PayPal** : ${cfg.paypal}`, ...crypto] : crypto;
+}
+
+export const premiumPaymentLines = (kami: Kami): string[] => paymentLines(loadPremium(kami));
+
 function premiumCard(cfg: PremiumConfig): CardOptions {
-  const pay = [...(cfg.paypal ? [`**PayPal** : ${cfg.paypal}`] : []), ...cfg.crypto.map((c) => `**${c.coin}** : \`${c.address}\``)];
+  const pay = paymentLines(cfg);
   return {
     accent: "gold",
     icon: "crown",
     eyebrow: "Premium Fucord",
     title: "Passer premium",
-    fields: cfg.tiers.map((t) => ({ name: t.name, value: t.price || "—", inline: true })),
     body: [
+      cfg.tiers.map((t) => `**${t.name}** · ${t.price || "—"}${t.perks ? `\n-# ${t.perks}` : ""}`).join("\n"),
       pay.length ? `**Paiement**\n${pay.join("\n")}` : "-# Moyens de paiement bientôt disponibles.",
-      "-# Paie puis ouvre un ticket **Premium** avec une preuve (capture ou txid) — ton rôle est attribué à la main.",
+      `-# Paie, puis ouvre un ticket **Premium** avec une preuve (capture ou txid) : ton accès est activé à la main. [Voir la boutique](${STORE_URL})`,
     ],
   };
 }
@@ -86,8 +106,7 @@ export function premiumCommand(): Command {
         ],
         async run(ctx) {
           const cfg = loadPremium(ctx.kami);
-          const q = ctx.string("offre")!.toLowerCase();
-          const tier = cfg.tiers.find((t) => t.name.toLowerCase().includes(q));
+          const tier = findTier(cfg.tiers, ctx.string("offre")!);
           if (!tier) return ctx.error(`Offre introuvable. Offres : ${cfg.tiers.map((t) => t.name).join(", ")}.`);
           tier.price = ctx.string("prix")!.slice(0, 100);
           savePremium(ctx.kami, cfg);
