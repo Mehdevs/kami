@@ -17,6 +17,7 @@ import {
 import { cid } from "../../framework/components";
 import type { Kami } from "../../framework/kami";
 import type { Command, KamiModule } from "../../framework/types";
+import { premiumPaymentLines } from "../premium";
 import { type IconName } from "../../ui/icons";
 import { card, note, text, v2 } from "../../ui/v2";
 
@@ -90,7 +91,7 @@ function panelCard(footer?: string) {
   });
 }
 
-async function openTicket(interaction: ButtonInteraction<"cached">, key: TicketType): Promise<void> {
+async function openTicket(interaction: ButtonInteraction<"cached">, key: TicketType, kami: Kami): Promise<void> {
   const type = TYPES[key] ?? TYPES.autre;
   const { guild, member } = interaction;
   const category = await ticketCategory(guild);
@@ -116,6 +117,12 @@ async function openTicket(interaction: ButtonInteraction<"cached">, key: TicketT
   const closeRow = new ActionRowBuilder<ButtonBuilder>().addComponents(
     new ButtonBuilder().setCustomId(cid("tk", "close")).setLabel("Fermer le ticket").setStyle(ButtonStyle.Danger).setEmoji("🔒"),
   );
+  const body = ["Décris ta demande en détail, le staff te répond ici."];
+  if (key === "premium") {
+    const pay = premiumPaymentLines(kami);
+    body.push(pay.length ? `**Paiement**\n${pay.join("\n")}\n-# Joins une preuve (capture ou txid), ton rôle sera attribué ensuite.` : "-# Aucun moyen de paiement configuré — préviens un admin.");
+  }
+  body.push("-# Quand c'est réglé, clique sur **Fermer le ticket**.");
   await channel.send({
     ...v2(
       text(`${member}${staff ? ` · ${staff}` : ""}`),
@@ -125,7 +132,7 @@ async function openTicket(interaction: ButtonInteraction<"cached">, key: TicketT
         eyebrow: `Ticket · ${type.label}`,
         title: `Bonjour ${member.user.username}`,
         description: type.blurb,
-        body: ["Décris ta demande en détail, le staff te répond ici.", "-# Quand c'est réglé, clique sur **Fermer le ticket**."],
+        body,
         rows: [closeRow],
       }),
     ),
@@ -181,9 +188,9 @@ async function doClose(interaction: ButtonInteraction<"cached">): Promise<void> 
   setTimeout(() => void channel.delete("Ticket fermé").catch(() => {}), 4000);
 }
 
-async function onComponent(interaction: ButtonInteraction<"cached">, args: string[]): Promise<void> {
+async function onComponent(interaction: ButtonInteraction<"cached">, args: string[], kami: Kami): Promise<void> {
   const [action, key] = args;
-  if (action === "open") return openTicket(interaction, (KEYS.includes(key as TicketType) ? key : "autre") as TicketType);
+  if (action === "open") return openTicket(interaction, (KEYS.includes(key as TicketType) ? key : "autre") as TicketType, kami);
   if (action === "close") return confirmClose(interaction);
   if (action === "confirm") return doClose(interaction);
   if (action === "cancel") {
@@ -246,7 +253,7 @@ export const ticketsModule: KamiModule = {
   setup(kami: Kami) {
     kami.components.register("tk", (interaction, args) => {
       if (!interaction.isButton() || !interaction.inCachedGuild()) return Promise.resolve();
-      return onComponent(interaction, args);
+      return onComponent(interaction, args, kami);
     });
   },
 };
