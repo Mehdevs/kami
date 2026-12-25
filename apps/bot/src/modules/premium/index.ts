@@ -80,7 +80,6 @@ export function premiumCommand(): Command {
     description: "Offres premium Fucord et moyens de paiement",
     category: "communaute",
     level: PermLevel.Public,
-    slash: { group: "community" },
     defaultSubcommand: "show",
     subcommands: [
       { name: "show", description: "Affiche les offres et comment payer", run: (ctx) => ctx.cards(premiumCard(loadPremium(ctx.kami))) },
