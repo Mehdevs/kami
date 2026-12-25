@@ -1,6 +1,6 @@
 import { formatDuration, PermLevel } from "@kami/core";
 import { kv } from "@kami/core/db";
-import { ActivityType, type Client, OAuth2Scopes, PermissionFlagsBits, type PresenceStatusData } from "discord.js";
+import { ActivityType, type Client, type Message, OAuth2Scopes, PermissionFlagsBits, type PresenceStatusData } from "discord.js";
 import { eq } from "drizzle-orm";
 import type { Kami } from "../../framework/kami";
 import type { Command } from "../../framework/types";
@@ -38,6 +38,36 @@ export function applyPresence(client: Client, p: StoredPresence): void {
 export function savePresence(kami: Kami, p: StoredPresence): void {
   kami.db.insert(kv).values({ key: "presence", value: p }).onConflictDoUpdate({ target: kv.key, set: { value: p, updatedAt: Date.now() } }).run();
   applyPresence(kami.client, p);
+}
+
+export interface StoredDmReply {
+  enabled: boolean;
+  text: string;
+}
+
+const DEFAULT_DM_REPLY =
+  "👋 Les messages privés ne sont pas suivis. Pour contacter l'équipe Fucord, ouvre un ticket sur le serveur. Merci !";
+const DM_COOLDOWN_MS = 3_600_000;
+const dmCooldowns = new Map<string, number>();
+
+export function loadDmReply(kami: Kami): StoredDmReply {
+  const row = kami.db.select().from(kv).where(eq(kv.key, "dmReply")).get();
+  return (row?.value as StoredDmReply | undefined) ?? { enabled: true, text: DEFAULT_DM_REPLY };
+}
+
+export function saveDmReply(kami: Kami, value: StoredDmReply): void {
+  kami.db.insert(kv).values({ key: "dmReply", value }).onConflictDoUpdate({ target: kv.key, set: { value, updatedAt: Date.now() } }).run();
+}
+
+export async function onDirectMessage(kami: Kami, message: Message): Promise<void> {
+  if (message.inGuild() || message.author.bot || message.author.id === kami.client.user?.id) return;
+  if (kami.perms.isBlacklisted(message.author.id)) return;
+  const cfg = loadDmReply(kami);
+  if (!cfg.enabled || !cfg.text) return;
+  const until = dmCooldowns.get(message.author.id) ?? 0;
+  if (until > Date.now()) return;
+  dmCooldowns.set(message.author.id, Date.now() + DM_COOLDOWN_MS);
+  await message.author.send(cfg.text.slice(0, 2000)).catch(() => {});
 }
 
 export function inviteUrl(client: Client): string {
@@ -188,6 +218,24 @@ export function botconfigCommand(): Command {
         description: "Lien d'invitation du bot",
         async run(ctx) {
           return ctx.info(`[Inviter Fucord](${inviteUrl(ctx.kami.client)})`, true);
+        },
+      },
+      {
+        name: "dmreply",
+        description: "Réponse auto aux MP (sans argument : affiche l'actuelle ; « off » : désactive)",
+        options: [{ name: "texte", description: "Nouveau texte, ou « off » pour désactiver", type: "string", rest: true }],
+        async run(ctx) {
+          const text = ctx.string("texte");
+          const current = loadDmReply(ctx.kami);
+          if (!text) {
+            return ctx.info(current.enabled ? `Réponse MP actuelle :\n>>> ${current.text}` : "Réponse automatique aux MP **désactivée**.", true);
+          }
+          if (text.toLowerCase() === "off") {
+            saveDmReply(ctx.kami, { enabled: false, text: current.text });
+            return ctx.success("Réponse automatique aux MP désactivée.");
+          }
+          saveDmReply(ctx.kami, { enabled: true, text: text.slice(0, 2000) });
+          return ctx.success("Réponse automatique aux MP mise à jour.");
         },
       },
     ],

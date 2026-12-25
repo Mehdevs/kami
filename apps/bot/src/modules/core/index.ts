@@ -4,7 +4,7 @@ import { EmbedBuilder, Events, type StringSelectMenuInteraction } from "discord.
 import { readdirSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import type { KamiModule } from "../../framework/types";
-import { applyPresence, botconfigCommand, loadPresence, pingCommand, prefixCommand, savePresence, serverCommand, themeCommand } from "./bot";
+import { applyPresence, botconfigCommand, loadPresence, onDirectMessage, pingCommand, prefixCommand, savePresence, serverCommand, themeCommand } from "./bot";
 import { helpCommand, onHelpSelect } from "./help";
 import {
   blacklistBanEverywhere,
@@ -40,6 +40,8 @@ export const coreModule: KamiModule = {
     kami.components.register("help", (i, args) => onHelpSelect(i as StringSelectMenuInteraction<"cached">, args, kami));
 
     kami.client.on(Events.ClientReady, (client) => applyPresence(client, loadPresence(kami)));
+
+    kami.client.on(Events.MessageCreate, (message) => void onDirectMessage(kami, message));
 
     kami.client.on(Events.GuildMemberAdd, (member) => enforceBlacklistOnJoin(kami, member.guild, member.id));
 
